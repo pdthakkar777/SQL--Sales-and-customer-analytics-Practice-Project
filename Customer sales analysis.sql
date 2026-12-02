@@ -43,27 +43,27 @@ ORDER BY
 	YEAR(order_date);
 
 -- Year and month wise trend by total sales 
-WITH yearly_month_sales AS (
-SELECT 
-	YEAR(order_date) AS Sales_year,
-	MONTH(order_date) AS month_num,
-	FORMAT(order_date,'MMM') AS sales_month,
-	SUM(sales_amount) AS Total_sales 
+WITH year_monthly_sales AS (
+SELECT
+	YEAR(order_date) AS sales_year,
+	MONTH(order_date) AS sales_month,
+	FORMAT(order_date,'MMM') AS month_name,
+	SUM(sales_amount) AS total_sales 
 FROM 
 	dbo.fact_sales
-WHERE 
-	order_date IS NOT NULL 
+WHERE order_date IS NOT NULL 
 GROUP BY 
-	YEAR(order_date),MONTH(order_date),FORMAT(order_date,'MMM')
-ORDER BY 
 	YEAR(order_date),
-	MONTH(order_date))
-SELECT 
-	Sales_year, 
-	sales_month,
-	Total_sales 
-FROM yearly_month_sales;
-
+	MONTH(order_date),
+	FORMAT(order_date,'MMM'))
+	SELECT 
+		sales_year,
+		sales_month,
+		month_name,
+		total_sales 
+	FROM year_monthly_sales
+	ORDER BY 
+		sales_year,sales_month;
 
 -- Cumulative analysis 
 -- Calculate total sales and total running sales for each month 
